@@ -24,7 +24,7 @@ Edit the active content in [data/content.ts](data/content.ts). The site's text, 
 
 The main fields are:
 
-- **Identity:** `partnerName`, `senderName`, `age`, and `birthdayDate`.
+- **Identity:** `partnerName`, `senderName`, and `birthdayDate`.
 - **Relationship:** `relationshipStartDate` and `relationshipStartDateISO` (the latter must use `YYYY-MM-DD` for the days-together counter), plus the `timeline` events.
 - **Meetup:** `nextMeetupDateISO`, `nextMeetupLocation`, and `nextMeetupWhenLabel`. Use an empty date to omit the countdown. A past date becomes a warm memory recap rather than continuing to count down.
 - **Entry screen:** `accessPin` and `pinHint`.

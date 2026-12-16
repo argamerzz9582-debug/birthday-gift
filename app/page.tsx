@@ -70,8 +70,7 @@ export default function Home() {
       >
         <main id="story-content">
           <Hero
-            partnerName={content.partnerName}
-            age={content.age}
+            partnerName="You"
             birthdayDate={content.birthdayDate}
             photo={content.heroPhoto}
             mediaEnabled={isMain}

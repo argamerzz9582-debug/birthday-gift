@@ -24,8 +24,7 @@ export const content = {
   // --- Identity ---
   partnerName: "Jani Sayang",
   senderName: "Ihzra",
-  age: "21",
-  birthdayDate: "August 24",
+  birthdayDate: "24 December",
   relationshipStartDate,
   /**
    * The anniversary date in ISO format "YYYY-MM-DD", used to compute the

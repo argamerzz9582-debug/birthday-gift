@@ -6,13 +6,12 @@ import type { Photo } from "@/data/content";
 
 type HeroProps = {
   partnerName: string;
-  age: string;
   birthdayDate: string;
   photo: Photo;
   mediaEnabled: boolean;
 };
 
-export default function Hero({ partnerName, age, birthdayDate, photo, mediaEnabled }: HeroProps) {
+export default function Hero({ partnerName, birthdayDate, photo, mediaEnabled }: HeroProps) {
   return (
     <section className="hero" id="hero" aria-label="Birthday welcome">
       <Reveal as="div" variant="pop" className="hero__frame">
@@ -36,8 +35,7 @@ export default function Hero({ partnerName, age, birthdayDate, photo, mediaEnabl
       </div>
 
       <Reveal delay={220} variant="wiggle" className="hero__meta" as="div">
-        <span>🎂 {age} years old</span>
-        <span>📅 {birthdayDate}</span>
+        <span className="hero__date">📅 {birthdayDate}</span>
       </Reveal>
 
       <Reveal delay={320}>
