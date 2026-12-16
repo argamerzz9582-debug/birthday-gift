@@ -58,7 +58,7 @@ export default function Gallery({ photos }: GalleryProps) {
                 aria-label={`Open photo: ${photo.caption || photo.alt}`}
               >
                 <motion.div layoutId={layoutId} className="gallery__shared" transition={transition}>
-                  <PhotoFrame photo={photo} />
+                  <PhotoFrame photo={photo} sizes="(min-width: 860px) 400px, 45vw" />
                 </motion.div>
               </button>
             </Reveal>

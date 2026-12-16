@@ -868,13 +868,15 @@ a {
    ========================================================= */
 .gallery__grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+  max-width: 800px;
+  margin-inline: auto;
 }
 
 @media (min-width: 640px) {
   .gallery__grid {
-    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
   }
 }
 

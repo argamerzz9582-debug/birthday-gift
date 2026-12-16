@@ -24,7 +24,7 @@ export const content = {
   // --- Identity ---
   partnerName: "Jani Sayang",
   senderName: "Ihzra",
-  birthdayDate: "24 December",
+  birthdayDate: "22 December",
   relationshipStartDate,
   /**
    * The anniversary date in ISO format "YYYY-MM-DD", used to compute the
@@ -87,24 +87,24 @@ export const content = {
   } as Photo,
   galleryPhotos: [
     {
-      src: "/photos/5.jpeg",
-      alt: "Little her, long before us",
-      caption: "Little her, long before us",
+      src: "/photos/our-engagement.jpg",
+      alt: "A couple in pink and white traditional clothes sharing a ring moment beneath flowers and warm lights",
+      caption: "A moment to keep, forever",
     },
     {
-      src: "/photos/3.jpeg",
-      alt: "The first flowers I ever gave you",
-      caption: "The first flowers I ever gave you",
+      src: "/photos/bride-with-bouquet.jpg",
+      alt: "A bride in a pink veil holding a colorful bouquet",
+      caption: "A bouquet full of color",
     },
     {
-      src: "/photos/4.jpeg",
-      alt: "A moment I never want to forget",
-      caption: "A moment I never want to forget",
+      src: "/photos/groom-portrait.jpg",
+      alt: "A groom in white traditional clothing standing on a city street",
+      caption: "Handsome in white",
     },
     {
-      src: "/photos/2.jpeg",
-      alt: "Just us, being us",
-      caption: "Just us, being us",
+      src: "/photos/bride-bangles.jpg",
+      alt: "A smiling bride in pink showing her bangles and mehndi",
+      caption: "Your smile and all that sparkle",
     },
   ] as Photo[],
 
