@@ -54,13 +54,15 @@ export const content = {
   /** Optional hint shown on the lock screen to help them guess the PIN. Leave "" to hide it. */
   pinHint: "Hint: our engagement date",
 
-  // --- Love letter (each item becomes one short paragraph) ---
+  // --- Love letter ---
+  loveLetterRecipient: "My Fiancée",
   loveLetterParagraphs: [
-    "Bubul, happy birthday. I've read this sentence back about ten times now trying to make it sound big enough for what I actually feel, and it never quite gets there so I'll just say it plainly instead.",
-    "I'm so glad you exist. Not in a poetic, greeting-card way I mean it literally. Out of every timeline where we never meet, I somehow ended up in the one where I get to know you, and I don't take that for granted.",
-    "You have this way of making ordinary days feel like they mattered. A random text, a dumb joke, just you existing in my day. I notice it every time, even when I don't say so.",
-    "So today is about you. Every bit of it. I hope it's as soft and good to you as you are to everyone around you, and I hope you know today and every other day that you're loved. A lot. By me, Dudut.",
+    "Sometimes I just pause and think about how much my life has changed since you walked into it. It’s been a little while since our engagement, yet every time I think about you or see your smile, I still feel the exact same peace and excitement I felt on day one.",
+    "You aren't just my fiancée—you are my best friend, my biggest strength, and my home. Thank you for the way you turn every ordinary moment into something truly special. No matter how busy or exhausting my day gets, just hearing your voice or getting a single text from you makes everything feel right again.",
+    "I am counting down the days until we are officially together and start our forever. I promise to always stand by your side, support every dream and happiness of yours, and love you a little more with every passing day.",
+    "Thank you for choosing me, and thank you for being you.",
   ] as string[],
+  loveLetterSignature: "With Love, Yours, Jannat",
 
   // --- Wishes & prayers ---
   wishesIntro: "A few things I keep hoping for you, Bubul:",

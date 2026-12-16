@@ -77,8 +77,8 @@ export default function Home() {
           />
 
           <LoveLetter
-            partnerName={content.partnerName}
-            senderName={content.senderName}
+            recipient={content.loveLetterRecipient}
+            signature={content.loveLetterSignature}
             paragraphs={content.loveLetterParagraphs}
           />
 
