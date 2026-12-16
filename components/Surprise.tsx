@@ -44,17 +44,17 @@ export default function Surprise({ hugMessage, secretButtonLabel, secretMessage,
 
   return (
     <section className="section section--pink" id="surprise" aria-label="A little surprise">
-      <Reveal as="p" className="section__eyebrow">
+      <Reveal as="p" className="section__eyebrow" exitAtTop>
         Before you go
       </Reveal>
       <h2 className="section__title">
-        <KineticText text="A Little Surprise" />
+        <KineticText text="A Little Surprise" exitAtTop />
       </h2>
-      <Reveal as="p" className="section__lede">
+      <Reveal as="p" className="section__lede" exitAtTop>
         A few small buttons, a few little pieces of love I want to leave with you.
       </Reveal>
 
-      <Reveal as="div" variant="wiggle" delay={100} className="surprise__actions">
+      <Reveal as="div" variant="wiggle" delay={100} className="surprise__actions" exitAtTop>
         <button type="button" className="btn btn--primary" onClick={handleHug}>
           <HeartIcon size={18} className="icon-heartbeat" />
           Virtual hug
@@ -75,18 +75,26 @@ export default function Surprise({ hugMessage, secretButtonLabel, secretMessage,
         ) : null}
       </Reveal>
 
-      <p className="surprise__feedback" role="status" aria-live="polite">
+      <Reveal as="p" className="surprise__feedback" role="status" aria-live="polite" exitAtTop>
         {feedback}
-      </p>
+      </Reveal>
 
       {secretOpen ? (
-        <Reveal as="div" className="secret" role="status" aria-live="polite">
+        <Reveal as="div" className="secret" role="status" aria-live="polite" exitAtTop>
           {secretMessage}
         </Reveal>
       ) : null}
 
       {sweetLine ? (
-        <Reveal as="div" key={sweetLine} variant="pop" className="secret secret--sweet" role="status" aria-live="polite">
+        <Reveal
+          as="div"
+          key={sweetLine}
+          variant="pop"
+          className="secret secret--sweet"
+          role="status"
+          aria-live="polite"
+          exitAtTop
+        >
           {sweetLine}
         </Reveal>
       ) : null}
