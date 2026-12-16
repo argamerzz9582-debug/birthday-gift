@@ -52,7 +52,6 @@ export default function Home() {
           {stage === "locked" ? (
             <PinScreen
               pin={content.accessPin}
-              partnerName={content.partnerName}
               hint={content.pinHint}
               onUnlock={handleUnlock}
             />

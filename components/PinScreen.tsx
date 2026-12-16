@@ -11,21 +11,19 @@ import { playKeyTap, playPinSuccess, playPinWrong } from "./sound-effects";
 
 type PinScreenProps = {
   pin: string;
-  partnerName: string;
   hint?: string;
   onUnlock: () => void;
 };
 
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "back"];
 
-export default function PinScreen({ pin, partnerName, hint, onUnlock }: PinScreenProps) {
+export default function PinScreen({ pin, hint, onUnlock }: PinScreenProps) {
   const [digits, setDigits] = useState("");
   const [error, setError] = useState(false);
   const [success, setSuccess] = useState(false);
   const [isChecking, setIsChecking] = useState(false);
   const [wrongAttempts, setWrongAttempts] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
-  const firstKeyRef = useRef<HTMLButtonElement>(null);
   const busyRef = useRef(false);
   const timeoutRef = useRef<number | null>(null);
   const isStageActive = useContext(StageActiveContext);
@@ -116,7 +114,7 @@ export default function PinScreen({ pin, partnerName, hint, onUnlock }: PinScree
     <FocusTrap
       active={isStageActive}
       focusTrapOptions={{
-        initialFocus: () => firstKeyRef.current ?? undefined,
+        initialFocus: () => rootRef.current ?? undefined,
         fallbackFocus: () => rootRef.current ?? undefined,
         escapeDeactivates: false,
         returnFocusOnDeactivate: false,
@@ -137,7 +135,7 @@ export default function PinScreen({ pin, partnerName, hint, onUnlock }: PinScree
             <LockIcon size={30} />
           </div>
           <h1 className="pin-screen__title" id="pin-screen-title">
-            A little something for {partnerName}
+            A little something for You 🫀
           </h1>
           <p className="pin-screen__subtitle" id="pin-screen-subtitle">
             Enter the code to unlock it 💛
@@ -169,7 +167,6 @@ export default function PinScreen({ pin, partnerName, hint, onUnlock }: PinScree
               ) : (
                 <motion.button
                   key={index}
-                  ref={key === "1" ? firstKeyRef : undefined}
                   type="button"
                   className={`pin-screen__key${key === "back" ? " pin-screen__key--backspace" : ""}`}
                   onClick={() => pressKey(key)}

@@ -379,6 +379,11 @@ a {
     var(--color-cream);
 }
 
+/* The full-screen dialog receives initial focus; don't draw a viewport-sized ring. */
+.pin-screen:focus-visible {
+  outline: none;
+}
+
 .pin-screen__lock {
   color: var(--color-coral-text);
   margin-bottom: 4px;
@@ -473,6 +478,12 @@ a {
   box-shadow: var(--shadow-sticker-sm);
   cursor: pointer;
   transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.pin-screen__key:focus-visible {
+  outline-color: var(--color-turquoise-text);
+  outline-offset: 4px;
+  border-radius: 50%;
 }
 
 .pin-screen__key:hover {
