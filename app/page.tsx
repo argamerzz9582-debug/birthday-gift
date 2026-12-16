@@ -57,7 +57,7 @@ export default function Home() {
             />
           ) : null}
           {stage === "intro" ? (
-            <IntroScreen partnerName={content.partnerName} onOpened={handleOpened} />
+            <IntroScreen partnerName="My Hubby" onOpened={handleOpened} />
           ) : null}
         </StageTransition>
       ) : null}
