@@ -29,19 +29,26 @@ export default function ReasonsWhy({ partnerName, reasons }: ReasonsWhyProps) {
 
   return (
     <section className="section section--coral" id="reasons" aria-label={`Reasons I love ${partnerName}`}>
-      <Reveal as="p" className="section__eyebrow">
+      <Reveal as="p" className="section__eyebrow" exitAtTop>
         A few reasons
       </Reveal>
       <h2 className="section__title">
-        <KineticText text="Why It's You" />
+        <KineticText text="Why It's You" exitAtTop />
       </h2>
-      <Reveal as="p" className="section__lede">
+      <Reveal as="p" className="section__lede" exitAtTop>
         Tap a card to flip it.
       </Reveal>
 
       <ul className="reasons__grid">
         {reasons.map((reason, index) => (
-          <Reveal as="li" variant="pop" key={index} delay={index * 80} className="reasons__slot">
+          <Reveal
+            as="li"
+            variant="pop"
+            key={index}
+            delay={index * 80}
+            className="reasons__slot"
+            exitAtTop
+          >
             <button
               type="button"
               className={`reasons__card${flipped.has(index) ? " reasons__card--flipped" : ""}`}

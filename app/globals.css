@@ -1501,18 +1501,28 @@ a {
   display: grid;
   list-style: none;
   gap: 18px;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   perspective: 1200px;
+}
+
+.reasons__slot {
+  aspect-ratio: 7 / 10;
 }
 
 @media (min-width: 640px) {
   .reasons__grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .reasons__slot {
+    aspect-ratio: 1 / 1;
   }
 }
 
-.reasons__slot {
-  aspect-ratio: 4 / 3;
+@media (min-width: 900px) {
+  .reasons__slot {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 .reasons__card {
@@ -1570,9 +1580,12 @@ a {
   background: var(--color-coral);
   color: var(--color-paper);
   transform: rotateY(180deg);
-  font-size: 0.95rem;
+  padding: 10px 12px;
+  font-size: clamp(0.82rem, 3.8vw, 0.95rem);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 /* =========================================================

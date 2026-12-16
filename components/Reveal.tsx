@@ -16,6 +16,7 @@ type RevealProps = {
   delay?: number;
   as?: keyof React.JSX.IntrinsicElements;
   variant?: RevealVariant;
+  exitAtTop?: boolean;
   [key: `aria-${string}`]: unknown;
   role?: string;
 };
@@ -37,6 +38,7 @@ export default function Reveal({
   delay = 0,
   as = "div",
   variant = "fade",
+  exitAtTop = false,
   ...rest
 }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
@@ -74,7 +76,20 @@ export default function Reveal({
       hasEnteredOnce = true;
     };
 
-    const hide = () => {
+    const hide = (bounceOut = false) => {
+      if (bounceOut) {
+        gsap.to(node, {
+          opacity: 0,
+          y: -24,
+          rotation: -6,
+          scale: 0.86,
+          duration: 0.58,
+          ease: "back.in(1.8)",
+          overwrite: true,
+        });
+        return;
+      }
+
       gsap.to(node, {
         ...from,
         duration: (from.duration as number) * 0.55,
@@ -88,15 +103,15 @@ export default function Reveal({
     const trigger = ScrollTrigger.create({
       trigger: node,
       start: "top 85%",
-      end: "bottom 12%",
+      end: exitAtTop ? "top top" : "bottom 12%",
       onEnter: () => show(!hasEnteredOnce),
       onEnterBack: () => show(false),
-      onLeave: () => hide(),
+      onLeave: () => hide(exitAtTop),
       onLeaveBack: () => hide(),
     });
 
     return () => trigger.kill();
-  }, [variant, delay]);
+  }, [variant, delay, exitAtTop]);
 
   const Tag = as as any;
 

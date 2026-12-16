@@ -14,6 +14,7 @@ type KineticTextProps = {
   className?: string;
   delay?: number;
   stagger?: number;
+  exitAtTop?: boolean;
 };
 
 /**
@@ -28,6 +29,7 @@ export default function KineticText({
   className = "",
   delay = 0,
   stagger = 0.025,
+  exitAtTop = false,
 }: KineticTextProps) {
   const ref = useRef<HTMLElement>(null);
 
@@ -70,7 +72,21 @@ export default function KineticText({
       hasEnteredOnce = true;
     };
 
-    const hide = () => {
+    const hide = (bounceOut = false) => {
+      if (bounceOut) {
+        gsap.to(letters, {
+          opacity: 0,
+          y: -24,
+          rotation: () => gsap.utils.random(-16, 16),
+          scale: 0.72,
+          duration: 0.58,
+          ease: "back.in(1.8)",
+          stagger: { each: stagger * 0.7, from: "end" },
+          overwrite: true,
+        });
+        return;
+      }
+
       gsap.to(letters, {
         ...hiddenState(),
         duration: 0.4,
@@ -85,15 +101,15 @@ export default function KineticText({
     const trigger = ScrollTrigger.create({
       trigger: node,
       start: "top 88%",
-      end: "bottom 10%",
+      end: exitAtTop ? "top top" : "bottom 10%",
       onEnter: () => show(!hasEnteredOnce),
       onEnterBack: () => show(false),
-      onLeave: () => hide(),
+      onLeave: () => hide(exitAtTop),
       onLeaveBack: () => hide(),
     });
 
     return () => trigger.kill();
-  }, [text, delay, stagger]);
+  }, [text, delay, stagger, exitAtTop]);
 
   const Tag = as as any;
   const words = text.split(" ");

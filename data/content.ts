@@ -129,12 +129,12 @@ export const content = {
 
   // --- Reasons why (each item becomes one flip card) ---
   reasonsWhy: [
-    "The way you laugh at your own jokes before you even finish telling them.",
-    "How you check in on me even on your busiest, most tiring days.",
-    "You remember tiny little things I mention once and never bring up again.",
-    "You're kind to people even when you think no one's watching.",
-    "You make far away feel a little less far.",
-    "You're just you, and somehow that's already more than enough.",
+    "Even a few texts from you are enough to change my entire mood for the better.",
+    "We don't need calls or hours of talking—just a single message from you feels like home.",
+    "The patience and quiet trust we share, even when life keeps us busy with only brief check-ins.",
+    "How deeply I already feel connected to your soul through nothing more than words on a screen.",
+    "You never make the silence feel like distance; even in the quiet moments, I know you're mine.",
+    "You're just you—and even in the simplest, shortest messages, that's already everything to me.",
   ] as string[],
 
   // --- About the distance (each item becomes one short paragraph) ---
