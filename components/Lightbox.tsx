@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import type { TouchEvent } from "react";
 import { createPortal } from "react-dom";
 import FocusTrap from "focus-trap-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -14,6 +15,7 @@ type LightboxProps = {
   photos: Photo[];
   activeIndex: number | null;
   modalActive: boolean;
+  pageActive: boolean;
   onClose: () => void;
   onNavigate: (index: number) => void;
   onExitComplete: () => void;
@@ -24,6 +26,7 @@ export default function Lightbox({
   photos,
   activeIndex,
   modalActive,
+  pageActive,
   onClose,
   onNavigate,
   onExitComplete,
@@ -32,8 +35,33 @@ export default function Lightbox({
   const portalRoot = typeof document === "undefined" ? null : document.body;
   const closeRef = useRef<HTMLButtonElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const pageActiveRef = useRef(pageActive);
   const photo = activeIndex === null ? null : photos[activeIndex] ?? null;
   const prefersReducedMotion = useReducedMotion();
+
+  useLayoutEffect(() => {
+    pageActiveRef.current = pageActive;
+  }, [pageActive]);
+
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    const touch = event.changedTouches.item(0);
+    touchStartRef.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
+  };
+
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    const touch = event.changedTouches.item(0);
+    touchStartRef.current = null;
+    if (!start || !touch || activeIndex === null || photos.length < 2) return;
+
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+    if (Math.abs(deltaX) < 52 || Math.abs(deltaX) < Math.abs(deltaY) * 1.15) return;
+
+    const direction = deltaX < 0 ? 1 : -1;
+    onNavigate((activeIndex + direction + photos.length) % photos.length);
+  };
 
   useEffect(() => {
     if (!modalActive || !portalRoot) return;
@@ -52,9 +80,14 @@ export default function Lightbox({
 
     return () => {
       if (background) {
-        background.inert = previousInert;
-        if (previousAriaHidden == null) background.removeAttribute("aria-hidden");
-        else background.setAttribute("aria-hidden", previousAriaHidden);
+        if (pageActiveRef.current) {
+          background.inert = previousInert;
+          if (previousAriaHidden == null) background.removeAttribute("aria-hidden");
+          else background.setAttribute("aria-hidden", previousAriaHidden);
+        } else {
+          background.inert = true;
+          background.setAttribute("aria-hidden", "true");
+        }
       }
       document.body.style.overflow = previousOverflow;
       getLenis()?.start();
@@ -141,6 +174,11 @@ export default function Lightbox({
                   key={getPhotoLayoutId(photo, activeIndex)}
                   layoutId={getPhotoLayoutId(photo, activeIndex)}
                   className="lightbox__shared"
+                  onTouchStart={handleTouchStart}
+                  onTouchEnd={handleTouchEnd}
+                  onTouchCancel={() => {
+                    touchStartRef.current = null;
+                  }}
                   initial={prefersReducedMotion ? false : { opacity: 0.92, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={prefersReducedMotion ? undefined : { opacity: 0.9, scale: 0.985 }}

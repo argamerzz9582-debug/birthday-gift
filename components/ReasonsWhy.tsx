@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Reveal from "./Reveal";
 import KineticText from "./KineticText";
 import { HeartIcon } from "./icons";
 import { playCardFlip } from "./sound-effects";
+import { STORY_RESET_EVENT } from "./story-reset";
 
 type ReasonsWhyProps = {
   partnerName: string;
@@ -12,19 +13,17 @@ type ReasonsWhyProps = {
 };
 
 export default function ReasonsWhy({ partnerName, reasons }: ReasonsWhyProps) {
-  const [flipped, setFlipped] = useState<Set<number>>(new Set());
+  const [flippedIndex, setFlippedIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    const resetCards = () => setFlippedIndex(null);
+    window.addEventListener(STORY_RESET_EVENT, resetCards);
+    return () => window.removeEventListener(STORY_RESET_EVENT, resetCards);
+  }, []);
 
   const toggle = (index: number) => {
     playCardFlip();
-    setFlipped((current) => {
-      const next = new Set(current);
-      if (next.has(index)) {
-        next.delete(index);
-      } else {
-        next.add(index);
-      }
-      return next;
-    });
+    setFlippedIndex((current) => (current === index ? null : index));
   };
 
   return (
@@ -40,32 +39,35 @@ export default function ReasonsWhy({ partnerName, reasons }: ReasonsWhyProps) {
       </Reveal>
 
       <ul className="reasons__grid">
-        {reasons.map((reason, index) => (
-          <Reveal
-            as="li"
-            variant="pop"
-            key={index}
-            delay={index * 80}
-            className="reasons__slot"
-            exitAtTop
-          >
-            <button
-              type="button"
-              className={`reasons__card${flipped.has(index) ? " reasons__card--flipped" : ""}`}
-              onClick={() => toggle(index)}
-              aria-pressed={flipped.has(index)}
-              aria-label={flipped.has(index) ? `Reason ${index + 1}: ${reason}` : `Reveal reason ${index + 1}`}
+        {reasons.map((reason, index) => {
+          const isFlipped = flippedIndex === index;
+          return (
+            <Reveal
+              as="li"
+              variant="pop"
+              key={index}
+              delay={index * 80}
+              className="reasons__slot"
+              exitAtTop
             >
-              <span className="reasons__card-inner">
-                <span className="reasons__card-face reasons__card-face--front">
-                  <HeartIcon size={26} className="icon-heartbeat" />
-                  <span className="reasons__card-number">Reason #{index + 1}</span>
+              <button
+                type="button"
+                className={`reasons__card${isFlipped ? " reasons__card--flipped" : ""}`}
+                onClick={() => toggle(index)}
+                aria-pressed={isFlipped}
+                aria-label={isFlipped ? `Reason ${index + 1}: ${reason}` : `Reveal reason ${index + 1}`}
+              >
+                <span className="reasons__card-inner">
+                  <span className="reasons__card-face reasons__card-face--front">
+                    <HeartIcon size={26} className="icon-heartbeat" />
+                    <span className="reasons__card-number">Reason #{index + 1}</span>
+                  </span>
+                  <span className="reasons__card-face reasons__card-face--back">{reason}</span>
                 </span>
-                <span className="reasons__card-face reasons__card-face--back">{reason}</span>
-              </span>
-            </button>
-          </Reveal>
-        ))}
+              </button>
+            </Reveal>
+          );
+        })}
       </ul>
     </section>
   );

@@ -1,37 +1,53 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import PhotoFrame from "./PhotoFrame";
 import Reveal from "./Reveal";
 import Lightbox from "./Lightbox";
 import KineticText from "./KineticText";
 import { getPhotoLayoutId } from "./photo-layout";
+import { STORY_RESET_EVENT } from "./story-reset";
 import type { Photo } from "@/data/content";
 
 type GalleryProps = {
   photos: Photo[];
+  pageActive: boolean;
 };
 
-export default function Gallery({ photos }: GalleryProps) {
+export default function Gallery({ photos, pageActive }: GalleryProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [modalActive, setModalActive] = useState(false);
   const openerRef = useRef<HTMLButtonElement | null>(null);
+  const restoreFocusRef = useRef(true);
   const prefersReducedMotion = useReducedMotion();
 
   const openPhoto = (index: number, opener: HTMLButtonElement) => {
     openerRef.current = opener;
+    restoreFocusRef.current = true;
     setActiveIndex(index);
     setModalActive(true);
   };
 
   const closePhoto = useCallback(() => setActiveIndex(null), []);
   const handleExitComplete = useCallback(() => setModalActive(false), []);
-  const restoreOpenerFocus = useCallback(() => openerRef.current?.focus(), []);
+  const restoreOpenerFocus = useCallback(() => {
+    if (restoreFocusRef.current) openerRef.current?.focus();
+  }, []);
   const navigate = useCallback(
     (index: number) => setActiveIndex((current) => (current === null ? current : index)),
     []
   );
+
+  useEffect(() => {
+    const resetGallery = () => {
+      restoreFocusRef.current = false;
+      setActiveIndex(null);
+      setModalActive(false);
+    };
+    window.addEventListener(STORY_RESET_EVENT, resetGallery);
+    return () => window.removeEventListener(STORY_RESET_EVENT, resetGallery);
+  }, []);
 
   const transition = prefersReducedMotion
     ? { duration: 0 }
@@ -70,6 +86,7 @@ export default function Gallery({ photos }: GalleryProps) {
         photos={photos}
         activeIndex={activeIndex}
         modalActive={modalActive}
+        pageActive={pageActive}
         onClose={closePhoto}
         onNavigate={navigate}
         onExitComplete={handleExitComplete}

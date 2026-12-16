@@ -36,10 +36,10 @@ export const content = {
   pinHint: "Hint: our engagement date",
 
   // --- Love letter ---
-  loveLetterRecipient: "My Fiancée",
+  loveLetterRecipient: "My Fiancé",
   loveLetterParagraphs: [
-    "Sometimes I just pause and think about how much my life has changed since you walked into it. It’s been a little while since our engagement, yet every time I think about you or see your smile, I still feel the exact same peace and excitement I felt on day one.",
-    "You aren't just my fiancée—you are my best friend, my biggest strength, and my home. Thank you for the way you turn every ordinary moment into something truly special. No matter how busy or exhausting my day gets, just hearing your voice or getting a single text from you makes everything feel right again.",
+    "Sometimes I just pause and think about how much my life has changed since you became a part of my story. It’s been a little while since our engagement, yet every time I think about you or see your pictures, I feel the same peace and excitement I felt on day one.",
+    "You aren't just my fiancé—you are my best friend, my biggest strength, and my home. Thank you for the way the thought of you turns an ordinary day into something truly special. No matter how busy or exhausting my day gets, getting even a single text or update from you makes everything feel right again.",
     "I am counting down the days until we are officially together and start our forever. I promise to always stand by your side, support every dream and happiness of yours, and love you a little more with every passing day.",
     "Thank you for choosing me, and thank you for being you.",
   ] as string[],
@@ -90,6 +90,26 @@ export const content = {
       src: "/photos/bride-bangles.jpg",
       alt: "A smiling bride in pink showing her bangles and mehndi",
       caption: "Your smile and all that sparkle",
+    },
+    {
+      src: "/photos/5.jpeg",
+      alt: "A black-and-white selfie with a flower sticker",
+      caption: "A little smile in black and white",
+    },
+    {
+      src: "/photos/3.jpeg",
+      alt: "A woman holding a colorful bouquet in a room decorated with pink balloons",
+      caption: "Flowers and a little pink celebration",
+    },
+    {
+      src: "/photos/4.jpeg",
+      alt: "A woman holding a colorful bouquet in a warmly decorated room",
+      caption: "One more bouquet moment",
+    },
+    {
+      src: "/photos/2.jpeg",
+      alt: "Two people looking toward a phone camera in a pair of printed mirror photos",
+      caption: "A little memory captured in the mirror",
     },
   ] as Photo[],
 
@@ -142,7 +162,7 @@ export const content = {
     "Yet this distance hasn't weakened what I feel for you; it has only made my prayers and patience stronger. Even without words or meetings, knowing that you are written into my destiny gives me a kind of peace nothing else ever could.",
     "This quiet wait is only temporary though. March 25, 2027 isn't just a date on a countdown—it's the day our distance finally ends, the day I see you for the very first time, and the start of our forever.",
   ] as string[],
-  distanceNote: "📍 March 25, · Until We Finally Meet.",
+  distanceNote: "📍 March 25, 2027 · Until We Finally Meet.",
 
   // --- When we finally meet ---
   reunionIntro: "A little list of everything I want to do when our forever begins on March 25, 2027.",

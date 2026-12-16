@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { content } from "@/data/content";
 import { getLenis } from "@/components/lenis-singleton";
 import StageTransition from "@/components/StageTransition";
@@ -18,12 +18,17 @@ import Wishes from "@/components/Wishes";
 import Surprise from "@/components/Surprise";
 import Closing from "@/components/Closing";
 import MusicPlayer from "@/components/MusicPlayer";
+import FloatingHearts from "@/components/FloatingHearts";
+import { STORY_RESET_EVENT } from "@/components/story-reset";
 
 type Stage = "loading" | "locked" | "intro" | "main";
 
 export default function Home() {
   const [stage, setStage] = useState<Stage>("loading");
   const [musicHintId, setMusicHintId] = useState(0);
+  const [celebrationTrigger, setCelebrationTrigger] = useState(0);
+  const initialCelebrationPlayed = useRef(false);
+  const closingCelebrationPlayed = useRef(false);
   const nextAfterLoading = useRef<"locked" | "intro">(content.accessPin ? "locked" : "intro");
   const isMain = stage === "main";
 
@@ -35,14 +40,47 @@ export default function Home() {
   }, []);
 
   const handleReplay = useCallback(() => {
+    window.dispatchEvent(new Event(STORY_RESET_EVENT));
     setStage("intro");
-    const lenis = getLenis();
-    if (lenis) {
-      lenis.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        const lenis = getLenis();
+        if (lenis) {
+          lenis.start();
+          lenis.scrollTo(0, prefersReducedMotion ? { immediate: true } : { duration: 1.05 });
+        } else {
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "instant" : "smooth" });
+        }
+      });
+    });
   }, []);
+
+  useEffect(() => {
+    if (!isMain) return;
+
+    if (!initialCelebrationPlayed.current) {
+      initialCelebrationPlayed.current = true;
+      setCelebrationTrigger((current) => current + 1);
+    }
+
+    if (closingCelebrationPlayed.current) return;
+    const closingSection = document.getElementById("closing");
+    if (!closingSection || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (closingCelebrationPlayed.current || !entries.some((entry) => entry.isIntersecting)) return;
+        closingCelebrationPlayed.current = true;
+        setCelebrationTrigger((current) => current + 1);
+        observer.disconnect();
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(closingSection);
+    return () => observer.disconnect();
+  }, [isMain]);
 
   return (
     <>
@@ -84,7 +122,7 @@ export default function Home() {
 
           <ReasonsWhy partnerName={content.partnerName} reasons={content.reasonsWhy} />
 
-          <Gallery photos={content.galleryPhotos} />
+          <Gallery photos={content.galleryPhotos} pageActive={isMain} />
 
           <Timeline
             events={content.timeline}
@@ -123,6 +161,8 @@ export default function Home() {
           active={isMain}
         />
       </div>
+
+      <FloatingHearts trigger={celebrationTrigger} />
     </>
   );
 }

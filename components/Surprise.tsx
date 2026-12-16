@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Reveal from "./Reveal";
 import FloatingHearts from "./FloatingHearts";
 import Confetti from "./Confetti";
 import KineticText from "./KineticText";
+import { STORY_RESET_EVENT } from "./story-reset";
 
 type SurpriseProps = {
   intro: string;
@@ -16,6 +17,12 @@ export default function Surprise({ intro, buttons, messages }: SurpriseProps) {
   const [hugTrigger, setHugTrigger] = useState(0);
   const [confettiTrigger, setConfettiTrigger] = useState(0);
   const [activeMessageIndex, setActiveMessageIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    const resetReveal = () => setActiveMessageIndex(null);
+    window.addEventListener(STORY_RESET_EVENT, resetReveal);
+    return () => window.removeEventListener(STORY_RESET_EVENT, resetReveal);
+  }, []);
 
   const handleReveal = (index: number) => {
     setActiveMessageIndex(index);
