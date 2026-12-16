@@ -51,9 +51,9 @@ export const content = {
    * sure only the right person opens it. Leave "" to skip the PIN screen
    * entirely.
    */
-  accessPin: "280625" as string,
+  accessPin: "000000" as string,
   /** Optional hint shown on the lock screen to help them guess the PIN. Leave "" to hide it. */
-  pinHint: "Hint: the day we first met 💛",
+  pinHint: "Hint: our engagement date",
 
   // --- Love letter (each item becomes one short paragraph) ---
   loveLetterParagraphs: [

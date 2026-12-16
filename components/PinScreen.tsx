@@ -135,7 +135,7 @@ export default function PinScreen({ pin, hint, onUnlock }: PinScreenProps) {
             <LockIcon size={30} />
           </div>
           <h1 className="pin-screen__title" id="pin-screen-title">
-            A little something for You 🫀
+            A little something for My Hubby
           </h1>
           <p className="pin-screen__subtitle" id="pin-screen-subtitle">
             Enter the code to unlock it 💛
