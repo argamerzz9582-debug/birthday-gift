@@ -9,13 +9,20 @@ type HeroProps = {
   age: string;
   birthdayDate: string;
   photo: Photo;
+  mediaEnabled: boolean;
 };
 
-export default function Hero({ partnerName, age, birthdayDate, photo }: HeroProps) {
+export default function Hero({ partnerName, age, birthdayDate, photo, mediaEnabled }: HeroProps) {
   return (
     <section className="hero" id="hero" aria-label="Birthday welcome">
       <Reveal as="div" variant="pop" className="hero__frame">
-        <PhotoFrame photo={photo} priority sizes="(min-width: 640px) 300px, 78vw" showCaption={false} />
+        <PhotoFrame
+          photo={photo}
+          priority
+          mediaEnabled={mediaEnabled}
+          sizes="(min-width: 640px) 280px, 68vw"
+          showCaption={false}
+        />
       </Reveal>
 
       <div className="hero__name-wrap">

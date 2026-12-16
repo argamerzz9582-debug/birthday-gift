@@ -7,6 +7,8 @@
 export type Photo = {
   /** Path to a photo file inside /public, e.g. "/photos/1.jpg". Leave "" if there's no photo yet. */
   src: string;
+  /** Optional still image shown before a video is activated. */
+  posterSrc?: string;
   alt: string;
   caption: string;
 };
@@ -16,13 +18,15 @@ export type TimelineEvent = {
   description: string;
 };
 
+const relationshipStartDate = "June 28, 2025";
+
 export const content = {
   // --- Identity ---
   partnerName: "Jani Sayang",
   senderName: "Ihzra",
   age: "21",
   birthdayDate: "August 24",
-  relationshipStartDate: "June 28, 2025",
+  relationshipStartDate,
   /**
    * The anniversary date in ISO format "YYYY-MM-DD", used to compute the
    * live "days together" counter automatically and in real time.
@@ -72,6 +76,7 @@ export const content = {
   // --- Photos ---
   heroPhoto: {
     src: "/photos/7.mp4",
+    posterSrc: "/photos/1.jpeg",
     alt: "Ihzra and Jani smiling together",
     caption: "",
   } as Photo,
@@ -105,7 +110,7 @@ export const content = {
 
   // --- Relationship timeline ---
   timeline: [
-    { date: "June 28, 2025", description: "The start of our story" },
+    { date: relationshipStartDate, description: "The start of our story" },
     {
       date: "Somewhere in between",
       description:

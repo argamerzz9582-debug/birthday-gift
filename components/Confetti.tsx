@@ -20,7 +20,7 @@ type Particle = {
   life: number;
 };
 
-const COLORS = ["#ff6f59", "#ffe2a0", "#2fbfb0", "#ff4c81", "#26324a"];
+const COLORS = ["#3b82f6", "#f59e0b", "#10b981", "#f4f7fb", "#93c5fd"];
 
 export default function Confetti({ trigger, big = false }: ConfettiProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);

@@ -13,20 +13,33 @@ type Elapsed = {
   seconds: number;
 };
 
+function parseLocalDate(dateISO: string): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateISO);
+  if (!match) return null;
+
+  const [, yearText, monthText, dayText] = match;
+  const year = Number(yearText);
+  const month = Number(monthText);
+  const day = Number(dayText);
+  const date = new Date(year, month - 1, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+  return date;
+}
+
 function getElapsed(startDateISO: string): Elapsed | null {
-  const start = new Date(`${startDateISO}T00:00:00`);
-  if (Number.isNaN(start.getTime())) return null;
+  const start = parseLocalDate(startDateISO);
+  if (!start) return null;
 
   const diffMs = Date.now() - start.getTime();
   if (diffMs < 0) return null;
 
   const totalSeconds = Math.floor(diffMs / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  return { days, hours, minutes, seconds };
+  return {
+    days: Math.floor(totalSeconds / 86400),
+    hours: Math.floor((totalSeconds % 86400) / 3600),
+    minutes: Math.floor((totalSeconds % 3600) / 60),
+    seconds: totalSeconds % 60,
+  };
 }
 
 export default function DaysTogetherCounter({ startDateISO }: DaysTogetherCounterProps) {
@@ -35,21 +48,31 @@ export default function DaysTogetherCounter({ startDateISO }: DaysTogetherCounte
   useEffect(() => {
     if (!startDateISO) return;
 
-    setElapsed(getElapsed(startDateISO));
-    const interval = window.setInterval(() => {
-      setElapsed(getElapsed(startDateISO));
-    }, 1000);
+    const update = () => setElapsed(getElapsed(startDateISO));
+    const initialUpdate = window.setTimeout(update, 0);
+    const interval = window.setInterval(update, 1000);
 
-    return () => window.clearInterval(interval);
+    return () => {
+      window.clearTimeout(initialUpdate);
+      window.clearInterval(interval);
+    };
   }, [startDateISO]);
 
-  if (!startDateISO || !elapsed) {
+  if (!startDateISO) {
     return (
       <p className="days-counter days-counter--empty">
         Fill in <code>relationshipStartDateISO</code> in data/content.ts to show the days-together
         counter here.
       </p>
     );
+  }
+
+  if (!parseLocalDate(startDateISO)) {
+    return <p className="days-counter days-counter--empty">Use a valid YYYY-MM-DD relationship date.</p>;
+  }
+
+  if (!elapsed) {
+    return <p className="days-counter days-counter--empty" aria-live="off">Your days-together timer is starting…</p>;
   }
 
   return (

@@ -14,7 +14,7 @@ type RevealProps = {
   children: React.ReactNode;
   className?: string;
   delay?: number;
-  as?: keyof JSX.IntrinsicElements;
+  as?: keyof React.JSX.IntrinsicElements;
   variant?: RevealVariant;
   [key: `aria-${string}`]: unknown;
   role?: string;

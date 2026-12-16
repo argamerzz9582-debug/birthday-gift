@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 
-const SYMBOLS = ["💛", "✨", "💕", "⭐"];
+const SYMBOLS = ["✦", "◇", "✧", "·"];
 const SPAWN_INTERVAL_MS = 90;
 
 export default function CursorTrail() {

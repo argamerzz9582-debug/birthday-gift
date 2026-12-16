@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import PhotoFrame from "./PhotoFrame";
 import Reveal from "./Reveal";
 import Lightbox from "./Lightbox";
 import KineticText from "./KineticText";
+import { getPhotoLayoutId } from "./photo-layout";
 import type { Photo } from "@/data/content";
 
 type GalleryProps = {
@@ -13,6 +15,27 @@ type GalleryProps = {
 
 export default function Gallery({ photos }: GalleryProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [modalActive, setModalActive] = useState(false);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const openPhoto = (index: number, opener: HTMLButtonElement) => {
+    openerRef.current = opener;
+    setActiveIndex(index);
+    setModalActive(true);
+  };
+
+  const closePhoto = useCallback(() => setActiveIndex(null), []);
+  const handleExitComplete = useCallback(() => setModalActive(false), []);
+  const restoreOpenerFocus = useCallback(() => openerRef.current?.focus(), []);
+  const navigate = useCallback(
+    (index: number) => setActiveIndex((current) => (current === null ? current : index)),
+    []
+  );
+
+  const transition = prefersReducedMotion
+    ? { duration: 0 }
+    : { type: "spring" as const, stiffness: 290, damping: 30, mass: 0.82 };
 
   return (
     <section className="section section--turquoise" id="gallery" aria-label="Memory gallery">
@@ -24,28 +47,34 @@ export default function Gallery({ photos }: GalleryProps) {
       </h2>
 
       <div className="gallery__grid">
-        {photos.map((photo, index) => (
-          <Reveal as="div" variant="pop" key={index} delay={index * 90}>
-            <button
-              type="button"
-              className="gallery__item"
-              onClick={() => setActiveIndex(index)}
-              aria-label={`Open photo: ${photo.caption || photo.alt}`}
-            >
-              <PhotoFrame photo={photo} />
-            </button>
-          </Reveal>
-        ))}
+        {photos.map((photo, index) => {
+          const layoutId = getPhotoLayoutId(photo, index);
+          return (
+            <Reveal as="div" variant="pop" key={layoutId} delay={index * 60} className="gallery__slot">
+              <button
+                type="button"
+                className="gallery__item"
+                onClick={(event) => openPhoto(index, event.currentTarget)}
+                aria-label={`Open photo: ${photo.caption || photo.alt}`}
+              >
+                <motion.div layoutId={layoutId} className="gallery__shared" transition={transition}>
+                  <PhotoFrame photo={photo} />
+                </motion.div>
+              </button>
+            </Reveal>
+          );
+        })}
       </div>
 
-      {activeIndex !== null ? (
-        <Lightbox
-          photos={photos}
-          activeIndex={activeIndex}
-          onClose={() => setActiveIndex(null)}
-          onNavigate={setActiveIndex}
-        />
-      ) : null}
+      <Lightbox
+        photos={photos}
+        activeIndex={activeIndex}
+        modalActive={modalActive}
+        onClose={closePhoto}
+        onNavigate={navigate}
+        onExitComplete={handleExitComplete}
+        onAfterClose={restoreOpenerFocus}
+      />
     </section>
   );
 }
