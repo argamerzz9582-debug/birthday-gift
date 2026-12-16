@@ -75,9 +75,8 @@ export const content = {
 
   // --- Photos ---
   heroPhoto: {
-    src: "/photos/7.mp4",
-    posterSrc: "/photos/1.jpeg",
-    alt: "Ihzra and Jani smiling together",
+    src: "/photos/hero.jpg",
+    alt: "A man in a black suit standing on a city street at night",
     caption: "",
   } as Photo,
   closingPhoto: {
