@@ -88,10 +88,11 @@ export default function Home() {
 
           <Timeline
             events={content.timeline}
-            relationshipStartDateISO={content.relationshipStartDateISO}
-            nextMeetupDateISO={content.nextMeetupDateISO}
-            nextMeetupLocation={content.nextMeetupLocation}
-            nextMeetupWhenLabel={content.nextMeetupWhenLabel}
+            subtitle={content.timelineSubtitle}
+            title={content.timelineTitle}
+            weddingDateISO={content.weddingDateISO}
+            countdownMessage={content.timelineCountdownMessage}
+            nextChapter={content.timelineNextChapter}
           />
 
           <Distance

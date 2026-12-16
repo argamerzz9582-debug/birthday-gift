@@ -15,32 +15,15 @@ export type Photo = {
 
 export type TimelineEvent = {
   date: string;
+  title: string;
   description: string;
 };
-
-const relationshipStartDate = "June 28, 2025";
 
 export const content = {
   // --- Identity ---
   partnerName: "Jani Sayang",
   senderName: "Ihzra",
   birthdayDate: "22 December",
-  relationshipStartDate,
-  /**
-   * The anniversary date in ISO format "YYYY-MM-DD", used to compute the
-   * live "days together" counter automatically and in real time.
-   * Leave "" if you don't want to show this counter.
-   */
-  relationshipStartDateISO: "2025-06-28" as string,
-
-  /**
-   * Optional countdown to when you'll next see each other in person, shown
-   * next to the days-together counter. Since you only know the month (not
-   * the exact day), this counts down to the 1st of that month rather than
-   * pretending to know a precise date. Leave nextMeetupDateISO as "" to
-   * hide this countdown entirely.
-   */
-  nextMeetupDateISO: "2026-10-01" as string,
   nextMeetupLocation: "Malang",
   nextMeetupWhenLabel: "This October",
 
@@ -109,21 +92,35 @@ export const content = {
   ] as Photo[],
 
   // --- Relationship timeline ---
+  timelineSubtitle: "Counting down to forever",
+  timelineTitle: "Until We Become One",
+  weddingDateISO: "2027-03-25" as string,
+  timelineCountdownMessage: "days until we finally meet & say “I Do”",
+  timelineNextChapter: {
+    label: "Next Chapter",
+    title: "March 25, 2027 is where our forever truly begins.",
+    description: "Every silent day passing is one day closer to seeing you for the first time.",
+  },
   timeline: [
-    { date: relationshipStartDate, description: "The start of our story" },
     {
-      date: "Somewhere in between",
-      description:
-        "Countless small moments that made me fall for you more than the last",
+      date: "27 November 2026",
+      title: "The day we were promised to each other",
+      description: "Our story officially began, even before our paths crossed in person.",
     },
     {
-      date: "Every day since",
-      description:
-        "Learning what it means to actually love someone, one ordinary day at a time",
+      date: "In the quiet wait",
+      title: "Falling for you without a single word",
+      description: "No meetings, no conversations—just knowing you are mine was enough.",
     },
     {
       date: "Today",
-      description: "Still so many stories left for us to write together",
+      title: "Counting every sunrise until our day",
+      description: "Holding onto patience and prayers while the distance slowly fades.",
+    },
+    {
+      date: "March 25, 2027",
+      title: "The first time I see you—as my husband",
+      description: "The moment our silent wait turns into a lifetime together.",
     },
   ] as TimelineEvent[],
 

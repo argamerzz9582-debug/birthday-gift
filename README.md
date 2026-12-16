@@ -25,8 +25,8 @@ Edit the active content in [data/content.ts](data/content.ts). The site's text, 
 The main fields are:
 
 - **Identity:** `partnerName`, `senderName`, and `birthdayDate`.
-- **Relationship:** `relationshipStartDate` and `relationshipStartDateISO` (the latter must use `YYYY-MM-DD` for the days-together counter), plus the `timeline` events.
-- **Meetup:** `nextMeetupDateISO`, `nextMeetupLocation`, and `nextMeetupWhenLabel`. Use an empty date to omit the countdown. A past date becomes a warm memory recap rather than continuing to count down.
+- **Relationship timeline:** `timelineSubtitle`, `timelineTitle`, `weddingDateISO` (use `YYYY-MM-DD` for the live wedding countdown), `timelineCountdownMessage`, `timelineNextChapter`, and the `timeline` events (`date`, `title`, and `description`).
+- **Distance and reunion context:** `nextMeetupLocation` and `nextMeetupWhenLabel`.
 - **Entry screen:** `accessPin` and `pinHint`.
 - **Personal messages:** `loveLetterRecipient`, `loveLetterParagraphs`, `loveLetterSignature`, `reasonsWhy`, `distanceParagraphs`, `reunionBucketList`, `wishesIntro`, `wishes`, `hugMessage`, `secretButtonLabel`, `secretMessage`, and `sweetLines`.
 - **Media:** `heroPhoto`, `galleryPhotos`, `closingPhoto`, `songUrl`, and `songTitle`.
