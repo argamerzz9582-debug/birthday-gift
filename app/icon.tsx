@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 
+export const runtime = "edge";
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
@@ -13,15 +14,15 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontSize: 22,
-          background: "#0B0D10",
-          color: "#F59E0B",
-          border: "2px solid #3B82F6",
-          borderRadius: 9,
+          background: "#ff6f59",
+          borderRadius: 8,
         }}
       >
-        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M16 0 20 12 32 16 20 20 16 32 12 20 0 16 12 12Z" fill="#F59E0B" />
+        <svg width="25" height="25" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M5 14h22v15H5z" fill="#fff7ea" stroke="#26324a" strokeWidth="2" />
+          <path d="M3 10h26v6H3z" fill="#ffe2a0" stroke="#26324a" strokeWidth="2" />
+          <path d="M14 10h4v19h-4z" fill="#ff6f59" stroke="#26324a" strokeWidth="1.5" />
+          <path d="M16 10C7 11 7 3 12 4c3 .5 4 4 4 6Zm0 0c9 1 9-7 4-6-3 .5-4 4-4 6Z" fill="#2fbfb0" stroke="#26324a" strokeWidth="1.6" strokeLinejoin="round" />
         </svg>
       </div>
     ),

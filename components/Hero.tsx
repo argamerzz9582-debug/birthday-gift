@@ -20,7 +20,7 @@ export default function Hero({ partnerName, age, birthdayDate, photo, mediaEnabl
           photo={photo}
           priority
           mediaEnabled={mediaEnabled}
-          sizes="(min-width: 640px) 280px, 68vw"
+          sizes="(min-width: 640px) 300px, 78vw"
           showCaption={false}
         />
       </Reveal>

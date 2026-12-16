@@ -7,7 +7,7 @@ type FloatingHeartsProps = {
   trigger: number;
 };
 
-const SYMBOLS = ["✦", "◇", "✧", "◆"];
+const SYMBOLS = ["💗", "💛", "💚", "💙", "🧡"];
 
 export default function FloatingHearts({ trigger }: FloatingHeartsProps) {
   const layerRef = useRef<HTMLDivElement>(null);

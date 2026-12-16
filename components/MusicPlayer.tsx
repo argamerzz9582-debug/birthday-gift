@@ -9,7 +9,7 @@ type MusicPlayerProps = {
   songTitle: string;
   /** Incremented when the gift opens to show a fresh, dismissible play hint. */
   hintId?: number;
-  /** Keep the audio source detached until the main story is unlocked. */
+  /** Keep the audio source detached until the main story is open. */
   active?: boolean;
 };
 
@@ -22,24 +22,19 @@ type TrackState = {
 function formatTime(seconds: number) {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
   const total = Math.floor(seconds);
-  const minutes = Math.floor(total / 60);
-  const remainingSeconds = total % 60;
-  return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 }
 
-export default function MusicPlayer({
-  songUrl,
-  songTitle,
-  hintId = 0,
-  active = true,
-}: MusicPlayerProps) {
+export default function MusicPlayer({ songUrl, songTitle, hintId = 0, active = true }: MusicPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
+  const seekToggleRef = useRef<HTMLButtonElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [errorSource, setErrorSource] = useState<string | null>(null);
   const [dismissedHintId, setDismissedHintId] = useState(0);
   const [expiredHintId, setExpiredHintId] = useState(0);
+  const [seekOpen, setSeekOpen] = useState(false);
   const [track, setTrack] = useState<TrackState>({ source: "", currentTime: 0, duration: 0 });
   const [seekingSource, setSeekingSource] = useState<string | null>(null);
   const hasSong = Boolean(songUrl);
@@ -67,11 +62,14 @@ export default function MusicPlayer({
 
   useEffect(() => {
     if (!hintVisible || !hintRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.fromTo(
+    const entrance = gsap.fromTo(
       hintRef.current,
       { opacity: 0, y: 10, scale: 0.85 },
       { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(2)" }
     );
+    return () => {
+      entrance.kill();
+    };
   }, [hintVisible]);
 
   const dismissHint = () => setDismissedHintId(hintId);
@@ -103,10 +101,28 @@ export default function MusicPlayer({
     if (audio && Number.isFinite(value)) audio.currentTime = value;
   };
 
+  const togglePlayback = () => {
+    dismissHint();
+    const audio = audioRef.current;
+    if (!audio || !canPlay) return;
+
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+
+    void audio.play().catch(() => {
+      setIsPlaying(false);
+      setErrorSource(songUrl);
+    });
+  };
+
   if (!hasSong) {
     return (
       <div className="music-player" role="group" aria-label="Music player">
-        <span className="music-player__cover" aria-hidden="true"><MusicIcon size={16} /></span>
+        <span className="music-player__btn btn btn--icon" aria-hidden="true">
+          <MusicIcon size={16} />
+        </span>
         <span className="music-player__label">No song added yet</span>
       </div>
     );
@@ -116,7 +132,7 @@ export default function MusicPlayer({
     <div className="music-player" role="group" aria-label="Background music player">
       {hintVisible ? (
         <div className="music-player__hint" ref={hintRef} role="status">
-          <span className="music-player__hint-text">There&apos;s a song for this, tap play!</span>
+          <span className="music-player__hint-text">🎵 There&apos;s a song for this, tap play!</span>
         </div>
       ) : null}
 
@@ -132,88 +148,98 @@ export default function MusicPlayer({
         onSeeked={syncMetadata}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
-        onError={() => setErrorSource(songUrl)}
+        onError={() => {
+          setIsPlaying(false);
+          setErrorSource(songUrl);
+        }}
       />
 
-      <span className="music-player__cover" aria-hidden="true"><MusicIcon size={17} /></span>
-      <div className="music-player__content">
-        <div className="music-player__topline">
-          <span className="music-player__label">{loadError ? "Audio could not be loaded" : songTitle}</span>
-          <span className={`music-player__equalizer${isPlaying ? " is-playing" : ""}`} aria-hidden="true">
-            <span /><span /><span /><span />
-          </span>
-        </div>
-        {loadError ? (
-          <span className="music-player__label music-player__label--error">
-            Use a direct audio file such as an MP3, not a music-page link.
-          </span>
-        ) : (
-          <div className="music-player__track">
-            <label className="visually-hidden" htmlFor="music-seek">Seek through track</label>
-            <input
-              id="music-seek"
-              className="music-player__range"
-              type="range"
-              min={0}
-              max={duration || 0}
-              step={0.1}
-              value={duration ? Math.min(currentTime, duration) : 0}
-              disabled={!canPlay || duration <= 0}
-              aria-label={`Track position for ${songTitle}`}
-              aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
-              style={{ "--range-progress": `${progress}%` } as React.CSSProperties}
-              onChange={(event) => handleSeek(Number(event.currentTarget.value))}
-              onPointerDown={() => setSeekingSource(songUrl)}
-              onPointerUp={() => setSeekingSource(null)}
-              onBlur={() => setSeekingSource(null)}
-              onKeyDown={() => setSeekingSource(songUrl)}
-              onKeyUp={() => setSeekingSource(null)}
-            />
-            <span className="music-player__times" aria-live="off">
-              <span>{formatTime(currentTime)}</span> / <span>{formatTime(duration)}</span>
-            </span>
-          </div>
-        )}
-      </div>
+      <button
+        type="button"
+        className="btn btn--icon music-player__btn"
+        onClick={togglePlayback}
+        aria-pressed={isPlaying}
+        aria-label={isPlaying ? "Pause music" : "Play music"}
+        data-tooltip={isPlaying ? "Pause" : "Play"}
+        disabled={!canPlay}
+      >
+        {isPlaying ? <PauseIcon /> : <PlayIcon />}
+      </button>
 
-      <div className="music-player__controls">
+      <button
+        type="button"
+        className="btn btn--icon music-player__btn"
+        onClick={() => {
+          setIsMuted((value) => !value);
+          dismissHint();
+        }}
+        aria-pressed={isMuted}
+        aria-label={isMuted ? "Unmute sound" : "Mute sound"}
+        data-tooltip={isMuted ? "Unmute" : "Mute"}
+        disabled={!canPlay}
+      >
+        {isMuted ? <MuteIcon /> : <VolumeIcon />}
+      </button>
+
+      {loadError ? (
+        <span className="music-player__label music-player__label--error">
+          Can&apos;t play this link. It needs to be a direct audio file, like an MP3.
+        </span>
+      ) : (
         <button
+          ref={seekToggleRef}
           type="button"
-          className="btn btn--icon music-player__btn"
+          className="music-player__label music-player__label-button"
           onClick={() => {
-            dismissHint();
-            const audio = audioRef.current;
-            if (!audio) return;
-            if (!audio.paused) {
-              audio.pause();
-              return;
-            }
-            void audio.play().catch(() => {
-              setIsPlaying(false);
-              setErrorSource(songUrl);
-            });
-          }}
-          aria-pressed={isPlaying}
-          aria-label={isPlaying ? "Pause music" : "Play music"}
-          data-tooltip={isPlaying ? "Pause" : "Play"}
-          disabled={!canPlay}
-        >
-          {isPlaying ? <PauseIcon /> : <PlayIcon />}
-        </button>
-        <button
-          type="button"
-          className="btn btn--icon music-player__btn"
-          onClick={() => {
-            setIsMuted((value) => !value);
+            setSeekOpen((open) => !open);
             dismissHint();
           }}
-          aria-pressed={isMuted}
-          aria-label={isMuted ? "Unmute sound" : "Mute sound"}
-          data-tooltip={isMuted ? "Unmute" : "Mute"}
+          aria-label={`Track controls for ${songTitle}`}
+          aria-expanded={seekOpen}
+          aria-controls="music-seek-panel"
+          data-tooltip="Adjust track position"
           disabled={!canPlay}
         >
-          {isMuted ? <MuteIcon /> : <VolumeIcon />}
+          {songTitle}
         </button>
+      )}
+
+      <div
+        id="music-seek-panel"
+        className="music-player__seek-panel"
+        hidden={!seekOpen || !canPlay || loadError}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            setSeekOpen(false);
+            seekToggleRef.current?.focus();
+          }
+        }}
+      >
+        <label className="visually-hidden" htmlFor="music-seek">
+          Seek through track
+        </label>
+        <input
+          id="music-seek"
+          className="music-player__range"
+          type="range"
+          min={0}
+          max={duration || 0}
+          step={0.1}
+          value={duration ? Math.min(currentTime, duration) : 0}
+          disabled={!canPlay || duration <= 0}
+          aria-label={`Track position for ${songTitle}`}
+          aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
+          style={{ "--range-progress": `${progress}%` } as React.CSSProperties}
+          onChange={(event) => handleSeek(Number(event.currentTarget.value))}
+          onPointerDown={() => setSeekingSource(songUrl)}
+          onPointerUp={() => setSeekingSource(null)}
+          onBlur={() => setSeekingSource(null)}
+          onKeyDown={() => setSeekingSource(songUrl)}
+          onKeyUp={() => setSeekingSource(null)}
+        />
+        <span className="music-player__times" aria-live="off">
+          <span>{formatTime(currentTime)}</span> / <span>{formatTime(duration)}</span>
+        </span>
       </div>
     </div>
   );

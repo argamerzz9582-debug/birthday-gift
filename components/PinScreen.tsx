@@ -59,7 +59,7 @@ export default function PinScreen({ pin, partnerName, hint, onUnlock }: PinScree
           ticks: 90,
           scalar: 0.82,
           origin: { x: 0.5, y: 0.62 },
-          colors: ["#3B82F6", "#F59E0B", "#10B981", "#F4F7FB"],
+          colors: ["#ff6f59", "#ffe2a0", "#2fbfb0", "#ff4c81", "#26324a"],
           zIndex: 260,
           disableForReducedMotion: true,
         });
@@ -134,14 +134,13 @@ export default function PinScreen({ pin, partnerName, hint, onUnlock }: PinScree
       >
         <div className="pin-screen__card">
           <div className="pin-screen__lock" aria-hidden="true">
-            <LockIcon size={25} />
+            <LockIcon size={30} />
           </div>
-          <p className="pin-screen__eyebrow">A private moment</p>
           <h1 className="pin-screen__title" id="pin-screen-title">
             A little something for {partnerName}
           </h1>
           <p className="pin-screen__subtitle" id="pin-screen-subtitle">
-            Enter the code to unlock it.
+            Enter the code to unlock it 💛
           </p>
           {showHint ? <p className="pin-screen__hint">{hint}</p> : null}
 
@@ -156,11 +155,11 @@ export default function PinScreen({ pin, partnerName, hint, onUnlock }: PinScree
             ))}
           </div>
 
-          <p className="pin-screen__progress-note" id="pin-screen-progress" aria-live="polite" aria-atomic="true">
+          <p className="visually-hidden" id="pin-screen-progress" aria-live="polite" aria-atomic="true">
             {success ? "Code accepted" : `${digits.length} of ${length} digits entered`}
           </p>
           <p className="pin-screen__error" id="pin-screen-error" role="status" aria-live="polite" aria-atomic="true">
-            {error ? "That code did not match. Try again." : success ? "Unlocked." : " "}
+            {error ? "That's not quite it, try again." : success ? "Unlocked! 🎉" : " "}
           </p>
 
           <div className="pin-screen__keypad" role="group" aria-label={`${length}-digit passcode keypad`}>
@@ -184,7 +183,6 @@ export default function PinScreen({ pin, partnerName, hint, onUnlock }: PinScree
               )
             )}
           </div>
-          <p className="pin-screen__footnote">A small code, for a big surprise.</p>
         </div>
       </div>
     </FocusTrap>

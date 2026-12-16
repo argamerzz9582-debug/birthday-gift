@@ -13,7 +13,7 @@ type IntroScreenProps = {
   onOpened: () => void;
 };
 
-const BURST_SYMBOLS = ["✦", "◇", "✧", "✦", "·", "◇", "✧", "·"];
+const BURST_SYMBOLS = ["🎉", "✨", "🎈", "🎊", "⭐", "🎉", "💛", "✨"];
 
 export default function IntroScreen({ partnerName, onOpened }: IntroScreenProps) {
   const [closing, setClosing] = useState(false);
@@ -47,29 +47,39 @@ export default function IntroScreen({ partnerName, onOpened }: IntroScreenProps)
       return;
     }
 
-    gsap.set(symbol, { opacity: 0, y: 18, scale: 0.72, rotation: -8 });
-    gsap.set([title, subtitle, button], { opacity: 0, y: 14 });
+    gsap.set(symbol, { opacity: 0, y: 22, scale: 0.4, rotation: -20 });
+    gsap.set([title, subtitle, button], { opacity: 0, y: 22 });
 
-    const entrance = gsap.timeline({ delay: 0.12 });
+    const entrance = gsap.timeline({ delay: 0.15 });
     entrance
-      .to(symbol, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.7)" })
-      .to(title, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, "-=0.28")
-      .to(subtitle, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, "-=0.28")
-      .to(button, { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }, "-=0.24");
+      .to(symbol, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.75, ease: "elastic.out(1, 0.5)" })
+      .to(title, { opacity: 1, y: 0, duration: 0.65, ease: "back.out(1.9)" }, "-=0.35")
+      .to(subtitle, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.9)" }, "-=0.4")
+      .to(button, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(2.2)" }, "-=0.35");
 
     idleTweenRef.current = gsap
-      .timeline({ delay: 1.4, repeat: -1, repeatDelay: 0.5 })
+      .timeline({ delay: 1.1, repeat: -1 })
       .to(giftRef.current, {
-        rotation: -4,
-        y: -3,
-        duration: 0.8,
+        rotation: -10,
+        scaleX: 1.06,
+        scaleY: 0.94,
+        duration: 0.7,
         ease: "sine.inOut",
         transformOrigin: "50% 90%",
       })
       .to(giftRef.current, {
-        rotation: 4,
-        y: 0,
-        duration: 0.9,
+        rotation: 10,
+        scaleX: 0.94,
+        scaleY: 1.06,
+        duration: 0.7,
+        ease: "sine.inOut",
+        transformOrigin: "50% 90%",
+      })
+      .to(giftRef.current, {
+        rotation: 0,
+        scaleX: 1,
+        scaleY: 1,
+        duration: 0.5,
         ease: "sine.inOut",
         transformOrigin: "50% 90%",
       });
@@ -87,46 +97,55 @@ export default function IntroScreen({ partnerName, onOpened }: IntroScreenProps)
 
     const root = rootRef.current;
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     if (prefersReduced || !root) {
       setClosing(true);
-      window.setTimeout(onOpened, 50);
+      window.setTimeout(() => {
+        document.body.style.overflow = "";
+        onOpened();
+      }, 80);
       return;
     }
 
     idleTweenRef.current?.kill();
     const burstEls = root.querySelectorAll<HTMLElement>(".intro__burst span");
     const panel = root.querySelectorAll(".intro__title, .intro__subtitle, .intro__button");
-    const timeline = gsap.timeline({ onComplete: onOpened });
+    const timeline = gsap.timeline({
+      onComplete: () => {
+        document.body.style.overflow = "";
+        onOpened();
+      },
+    });
 
     timeline
-      .to(giftRef.current, { scale: 1.12, duration: 0.18, ease: "power2.out" })
-      .to(giftRef.current, { scale: 1, rotation: 0, duration: 0.24, ease: "back.out(1.7)" })
+      .to(giftRef.current, { scale: 1.25, duration: 0.22, ease: "power1.out" })
+      .to(giftRef.current, { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)" })
       .addLabel("burst");
 
     burstEls.forEach((element, index) => {
       const angle = (index / burstEls.length) * Math.PI * 2;
-      const distance = 62 + Math.random() * 32;
+      const distance = 90 + Math.random() * 60;
       timeline
         .to(
           element,
           {
             opacity: 1,
             x: Math.cos(angle) * distance,
-            y: Math.sin(angle) * distance - 22,
-            rotation: (Math.random() - 0.5) * 40,
-            scale: 1,
-            duration: 0.5,
+            y: Math.sin(angle) * distance - 40,
+            rotation: (Math.random() - 0.5) * 120,
+            scale: 1.1,
+            duration: 0.7,
             ease: "power2.out",
           },
-          `burst+=${index * 0.035}`
+          `burst+=${index * 0.04}`
         )
-        .to(element, { opacity: 0, duration: 0.28, ease: "power1.in" }, ">-0.08");
+        .to(element, { opacity: 0, duration: 0.4, ease: "power1.in" }, ">-0.1");
     });
 
     timeline
-      .to(panel, { opacity: 0, y: -8, duration: 0.24, ease: "power2.in", stagger: 0.03 }, "-=0.36")
+      .to(panel, { opacity: 0, y: -14, duration: 0.35, ease: "power2.in", stagger: 0.04 }, "-=0.5")
       .add(() => setClosing(true))
-      .to(root, { opacity: 0, scale: 1.015, duration: 0.32, ease: "power2.inOut" }, "-=0.02");
+      .to(root, { opacity: 0, scale: 1.04, duration: 0.55, ease: "power2.inOut" }, "-=0.05");
   };
 
   return (

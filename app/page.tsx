@@ -18,7 +18,6 @@ import Wishes from "@/components/Wishes";
 import Surprise from "@/components/Surprise";
 import Closing from "@/components/Closing";
 import MusicPlayer from "@/components/MusicPlayer";
-import StoryProgress from "@/components/StoryProgress";
 
 type Stage = "loading" | "locked" | "intro" | "main";
 
@@ -122,7 +121,6 @@ export default function Home() {
           />
         </main>
 
-        {isMain ? <StoryProgress /> : null}
         <MusicPlayer
           songUrl={content.songUrl}
           songTitle={content.songTitle}
