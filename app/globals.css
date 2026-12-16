@@ -1271,11 +1271,16 @@ a {
   background: var(--color-paper);
   border: 4px solid var(--card-accent, var(--color-coral));
   border-radius: var(--radius-md);
-  padding: 20px 20px 20px 50px;
+  padding: 20px;
   box-shadow: 5px 5px 0 var(--color-ink);
   position: relative;
   font-size: 1rem;
   font-weight: 600;
+}
+
+.wishes__card::first-letter {
+  color: var(--card-accent, var(--color-coral));
+  font-size: 1.2rem;
 }
 
 .wishes__card:nth-child(4n + 1) {
@@ -1292,33 +1297,6 @@ a {
 
 .wishes__card:nth-child(4n + 4) {
   --card-accent: var(--color-coral);
-}
-
-.wishes__card::before {
-  content: "♥";
-  position: absolute;
-  left: 18px;
-  top: 20px;
-  color: var(--card-accent, var(--color-coral));
-  font-size: 1.2rem;
-  transform-origin: center;
-  animation: heartbeat 1.8s ease-in-out infinite;
-}
-
-.wishes__card:nth-child(2)::before {
-  animation-delay: 0.3s;
-}
-
-.wishes__card:nth-child(3)::before {
-  animation-delay: 0.6s;
-}
-
-.wishes__card:nth-child(4)::before {
-  animation-delay: 0.9s;
-}
-
-.wishes__card:nth-child(5)::before {
-  animation-delay: 1.2s;
 }
 
 @keyframes heartbeat {
@@ -1354,15 +1332,6 @@ a {
   flex-wrap: wrap;
   gap: 16px;
   margin-top: 20px;
-}
-
-.surprise__feedback {
-  margin-top: 22px;
-  min-height: 1.6em;
-  font-family: var(--font-hand);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--color-pink-text);
 }
 
 .secret {
@@ -1722,11 +1691,6 @@ a {
   font-family: var(--font-hand);
   font-weight: 700;
   font-size: 1.05rem;
-}
-
-.secret--sweet {
-  border-color: var(--color-pink);
-  color: var(--color-pink-text);
 }
 
 /* Small adapters for accessible wrappers and deferred media added after the

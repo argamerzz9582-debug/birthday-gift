@@ -26,9 +26,11 @@ The main fields are:
 
 - **Identity:** `partnerName`, `senderName`, and `birthdayDate`.
 - **Relationship timeline:** `timelineSubtitle`, `timelineTitle`, `weddingDateISO` (use `YYYY-MM-DD` for the live wedding countdown), `timelineCountdownMessage`, `timelineNextChapter`, and the `timeline` events (`date`, `title`, and `description`).
-- **Distance and reunion context:** `nextMeetupLocation` and `nextMeetupWhenLabel`.
+- **Distance and reunion:** `distanceParagraphs`, `distanceNote`, `reunionIntro`, and `reunionBucketList`.
+- **Wishes and closing:** `wishesSubtitle`, `wishesIntro`, `wishes`, `closingHeading`, `closingThanks`, and `closingCredit`.
+- **Surprise interactions:** `surpriseIntro`, `surpriseButtons`, and `surpriseMessages`.
 - **Entry screen:** `accessPin` and `pinHint`.
-- **Personal messages:** `loveLetterRecipient`, `loveLetterParagraphs`, `loveLetterSignature`, `reasonsWhy`, `distanceParagraphs`, `reunionBucketList`, `wishesIntro`, `wishes`, `hugMessage`, `secretButtonLabel`, `secretMessage`, and `sweetLines`.
+- **Personal messages:** `loveLetterRecipient`, `loveLetterParagraphs`, `loveLetterSignature`, and `reasonsWhy`.
 - **Media:** `heroPhoto`, `galleryPhotos`, `closingPhoto`, `songUrl`, and `songTitle`.
 
 For example, a photo entry looks like:

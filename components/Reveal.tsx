@@ -17,6 +17,7 @@ type RevealProps = {
   as?: keyof React.JSX.IntrinsicElements;
   variant?: RevealVariant;
   exitAtTop?: boolean;
+  id?: string;
   [key: `aria-${string}`]: unknown;
   role?: string;
 };

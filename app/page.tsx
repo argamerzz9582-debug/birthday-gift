@@ -95,26 +95,22 @@ export default function Home() {
             nextChapter={content.timelineNextChapter}
           />
 
-          <Distance
-            paragraphs={content.distanceParagraphs}
-            nextMeetupLocation={content.nextMeetupLocation}
-            nextMeetupWhenLabel={content.nextMeetupWhenLabel}
-          />
+          <Distance paragraphs={content.distanceParagraphs} note={content.distanceNote} />
 
-          <ReunionList items={content.reunionBucketList} location={content.nextMeetupLocation} />
+          <ReunionList items={content.reunionBucketList} intro={content.reunionIntro} />
 
-          <Wishes intro={content.wishesIntro} partnerName={content.partnerName} wishes={content.wishes} />
+          <Wishes subtitle={content.wishesSubtitle} intro={content.wishesIntro} wishes={content.wishes} />
 
           <Surprise
-            hugMessage={content.hugMessage}
-            secretButtonLabel={content.secretButtonLabel}
-            secretMessage={content.secretMessage}
-            sweetLines={content.sweetLines}
+            intro={content.surpriseIntro}
+            buttons={content.surpriseButtons}
+            messages={content.surpriseMessages}
           />
 
           <Closing
-            partnerName={content.partnerName}
-            senderName={content.senderName}
+            heading={content.closingHeading}
+            thanks={content.closingThanks}
+            credit={content.closingCredit}
             photo={content.closingPhoto}
             onReplay={handleReplay}
           />

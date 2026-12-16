@@ -24,8 +24,6 @@ export const content = {
   partnerName: "Jani Sayang",
   senderName: "Ihzra",
   birthdayDate: "22 December",
-  nextMeetupLocation: "Malang",
-  nextMeetupWhenLabel: "This October",
 
   /**
    * Optional PIN code (any number of digits). When set, visitors must enter
@@ -48,13 +46,14 @@ export const content = {
   loveLetterSignature: "With Love, Yours, Jannat",
 
   // --- Wishes & prayers ---
-  wishesIntro: "A few things I keep hoping for you, Bubul:",
+  wishesSubtitle: "For You",
+  wishesIntro: "A few things I keep praying and hoping for you:",
   wishes: [
-    "May you always be healthy and happy.",
-    "May all your dreams come true, one by one.",
-    "May you always be surrounded by people who love you.",
-    "May we keep finding reasons to smile together.",
-    "May 21 be the year everything you've worked quietly for starts falling into place.",
+    "♥ May you always stay healthy, safe, and genuinely happy.",
+    "♥ May every silent prayer in your heart and every dream you hold come true, one by one.",
+    "♥ May your life always be filled with peace, barakah, and people who truly cherish you.",
+    "♥ May this new year bring us closer to our forever—and make March 25, 2027 the happiest beginning of our lives.",
+    "♥ May we spend a lifetime finding endless reasons to smile together, side by side.",
   ] as string[],
 
   // --- Photos ---
@@ -63,9 +62,12 @@ export const content = {
     alt: "A man in a black suit standing on a city street at night",
     caption: "",
   } as Photo,
+  closingHeading: "Happy Birthday, My Hubby.",
+  closingThanks: "Thank you for being written into my life.",
+  closingCredit: "Made with love by Jannat",
   closingPhoto: {
-    src: "/photos/1.jpeg",
-    alt: "A warm closing photo",
+    src: "/photos/closing-portrait.jpg",
+    alt: "A man wearing sunglasses stands outdoors in a light patterned sweatshirt and blue jeans.",
     caption: "",
   } as Photo,
   galleryPhotos: [
@@ -88,6 +90,26 @@ export const content = {
       src: "/photos/bride-bangles.jpg",
       alt: "A smiling bride in pink showing her bangles and mehndi",
       caption: "Your smile and all that sparkle",
+    },
+    {
+      src: "/photos/5.jpeg",
+      alt: "A black-and-white selfie with a flower sticker",
+      caption: "A little smile in black and white",
+    },
+    {
+      src: "/photos/3.jpeg",
+      alt: "A woman holding a colorful bouquet in a room decorated with pink balloons",
+      caption: "Flowers and a little pink celebration",
+    },
+    {
+      src: "/photos/4.jpeg",
+      alt: "A woman holding a colorful bouquet in a warmly decorated room",
+      caption: "One more bouquet moment",
+    },
+    {
+      src: "/photos/2.jpeg",
+      alt: "Two people looking toward a phone camera in a pair of printed mirror photos",
+      caption: "A little memory captured in the mirror",
     },
   ] as Photo[],
 
@@ -134,37 +156,35 @@ export const content = {
     "You're just you—and even in the simplest, shortest messages, that's already everything to me.",
   ] as string[],
 
-  // --- About the distance (each item becomes one short paragraph) ---
+  // --- About the distance ---
   distanceParagraphs: [
-    "Being far from you isn't easy, Bubul. Some days it's just a text that takes a little longer to send. Other days it's really feeling every kilometer that's between us.",
-    "But distance hasn't shrunk how much I care, it's actually made me notice it more. Every call, every good morning text, every little update about your day means more than you probably know.",
-    "This part is temporary though. This October in Malang isn't just a date on a countdown, it's us finally getting to be in the same place again.",
+    "Waiting for you from afar isn't easy, my love. We haven't met yet, we haven't had endless late-night calls or daily texts—just quiet days passing by while we stay worlds apart. Some days, the silence and the kilometers between us feel heavier than usual.",
+    "Yet this distance hasn't weakened what I feel for you; it has only made my prayers and patience stronger. Even without words or meetings, knowing that you are written into my destiny gives me a kind of peace nothing else ever could.",
+    "This quiet wait is only temporary though. March 25, 2027 isn't just a date on a countdown—it's the day our distance finally ends, the day I see you for the very first time, and the start of our forever.",
   ] as string[],
+  distanceNote: "📍 March 25, · Until We Finally Meet.",
 
-  // --- When we meet again (bucket list for the reunion) ---
+  // --- When we finally meet ---
+  reunionIntro: "A little list of everything I want to do when our forever begins on March 25, 2027.",
   reunionBucketList: [
-    "Hug you first before saying anything else.",
-    "Find whatever food you've been wanting to try there.",
-    "Walk around slowly, no rush, just us.",
-    "Take way too many photos we'll never actually post.",
-    "Just sit somewhere quiet together and not have to say goodbye at the end.",
+    "Just pause and look at you for a second—seeing you in front of me for the very first time.",
+    "Hold your hand and finally feel the quiet peace I've been waiting all these months for.",
+    "Sit together somewhere quiet, talk for hours, and make up for every silent day we waited.",
+    "Capture our very first memories together—without any distance left between us.",
+    "Start our new life side by side, knowing we never have to say goodbye again.",
   ] as string[],
 
   // --- Surprise interactions ---
-  hugMessage:
-    "Sending you a warm hug, Bubul. Even from far away, it still feels close.",
-  secretButtonLabel: "One more thing",
-  secretMessage: "I love you, Bubul, today and every day.",
-  /** Tapping the generator button below shows a random line from this list. */
-  sweetLines: [
-    "You're my favorite notification.",
-    "Distance is just a math problem, my feelings for you aren't.",
-    "If missing you was a sport, I'd have a trophy by now.",
-    "You make ordinary Tuesdays feel like something.",
-    "I'd cross time zones just to hear you laugh.",
-    "You're the best part of my day, every single day.",
-    "Home isn't a place, it's wherever you are.",
-    "Still not tired of you. Never will be.",
+  surpriseIntro: "A few small buttons, a few quiet pieces of my heart I want to leave with you.",
+  surpriseButtons: [
+    "♡ A silent prayer for you",
+    "✨ One more thing",
+    "💌 For the days you miss me",
+  ] as string[],
+  surpriseMessages: [
+    "May Allah always protect your smile, keep your heart at peace, and bless every single step you take—until the day I can finally stand beside you and protect it myself.",
+    "We haven't met yet, and we haven't had endless conversations—yet somehow, you are already my favorite part of every single day. Counting down to March 25, 2027.",
+    "Whenever the wait feels long or quiet, just remember: out there, someone is praying for you, thinking of you, and waiting patiently for the day our forever begins.",
   ] as string[],
 
   // --- Background music ---

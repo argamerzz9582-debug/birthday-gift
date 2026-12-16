@@ -6,23 +6,24 @@ import { ReplayIcon } from "./icons";
 import type { Photo } from "@/data/content";
 
 type ClosingProps = {
-  partnerName: string;
-  senderName: string;
+  heading: string;
+  thanks: string;
+  credit: string;
   photo: Photo;
   onReplay: () => void;
 };
 
-export default function Closing({ partnerName, senderName, photo, onReplay }: ClosingProps) {
+export default function Closing({ heading, thanks, credit, photo, onReplay }: ClosingProps) {
   return (
     <section className="section closing" id="closing" aria-label="Closing">
       <Reveal as="div" className="closing__title-wrap" exitAtTop>
         <Sparkle className="closing__sparkle" />
         <h2 className="closing__title">
-          <KineticText text={`Happy birthday, ${partnerName}.`} exitAtTop />
+          <KineticText text={heading} exitAtTop />
         </h2>
       </Reveal>
       <Reveal as="p" delay={100} className="closing__thanks" exitAtTop>
-        Thank you for being in my life.
+        {thanks}
       </Reveal>
 
       <Reveal as="div" variant="pop" delay={200} className="closing__frame" exitAtTop>
@@ -37,7 +38,7 @@ export default function Closing({ partnerName, senderName, photo, onReplay }: Cl
       </Reveal>
 
       <Reveal as="footer" className="footer" exitAtTop>
-        Made with love by {senderName}
+        {credit}
       </Reveal>
     </section>
   );

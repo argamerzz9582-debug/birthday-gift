@@ -3,11 +3,10 @@ import KineticText from "./KineticText";
 
 type DistanceProps = {
   paragraphs: string[];
-  nextMeetupLocation: string;
-  nextMeetupWhenLabel: string;
+  note: string;
 };
 
-export default function Distance({ paragraphs, nextMeetupLocation, nextMeetupWhenLabel }: DistanceProps) {
+export default function Distance({ paragraphs, note }: DistanceProps) {
   return (
     <section className="section section--pink" id="distance" aria-label="About the distance between us">
       <Reveal as="p" className="section__eyebrow" exitAtTop>
@@ -24,7 +23,7 @@ export default function Distance({ paragraphs, nextMeetupLocation, nextMeetupWhe
           </Reveal>
         ))}
 
-        {nextMeetupLocation ? (
+        {note ? (
           <Reveal
             as="p"
             variant="pop"
@@ -32,7 +31,7 @@ export default function Distance({ paragraphs, nextMeetupLocation, nextMeetupWhe
             className="distance__note"
             exitAtTop
           >
-            📍 {nextMeetupWhenLabel}, {nextMeetupLocation}. Counting down.
+            {note}
           </Reveal>
         ) : null}
       </div>

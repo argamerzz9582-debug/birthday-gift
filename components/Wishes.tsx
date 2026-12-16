@@ -2,16 +2,16 @@ import Reveal from "./Reveal";
 import KineticText from "./KineticText";
 
 type WishesProps = {
+  subtitle: string;
   intro: string;
-  partnerName: string;
   wishes: string[];
 };
 
-export default function Wishes({ intro, partnerName, wishes }: WishesProps) {
+export default function Wishes({ subtitle, intro, wishes }: WishesProps) {
   return (
-    <section className="section section--coral" id="wishes" aria-label={`Wishes for ${partnerName}`}>
+    <section className="section section--coral" id="wishes" aria-label="A list of wishes">
       <Reveal as="p" className="section__eyebrow" exitAtTop>
-        For {partnerName}
+        {subtitle}
       </Reveal>
       <h2 className="section__title">
         <KineticText text="A List of Wishes" exitAtTop />

@@ -3,20 +3,20 @@ import KineticText from "./KineticText";
 
 type ReunionListProps = {
   items: string[];
-  location: string;
+  intro: string;
 };
 
-export default function ReunionList({ items, location }: ReunionListProps) {
+export default function ReunionList({ items, intro }: ReunionListProps) {
   return (
-    <section className="section section--turquoise" id="reunion" aria-label="When we meet again">
+    <section className="section section--turquoise" id="reunion" aria-label="When we finally meet">
       <Reveal as="p" className="section__eyebrow" exitAtTop>
         The plan
       </Reveal>
       <h2 className="section__title">
-        <KineticText text="When We Meet Again" exitAtTop />
+        <KineticText text="When We Finally Meet" exitAtTop />
       </h2>
       <Reveal as="p" className="section__lede" exitAtTop>
-        A little list of everything I want to do with you in {location || "person"}.
+        {intro}
       </Reveal>
 
       <ol className="reunion__list">
