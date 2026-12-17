@@ -91,6 +91,26 @@ export const content = {
       alt: "A smiling bride in pink showing her bangles and mehndi",
       caption: "Your smile and all that sparkle",
     },
+    {
+      src: "/photos/5.jpeg",
+      alt: "A black-and-white selfie with a flower sticker",
+      caption: "A little smile in black and white",
+    },
+    {
+      src: "/photos/3.jpeg",
+      alt: "A woman holding a colorful bouquet in a room decorated with pink balloons",
+      caption: "Flowers and a little pink celebration",
+    },
+    {
+      src: "/photos/4.jpeg",
+      alt: "A woman holding a colorful bouquet in a warmly decorated room",
+      caption: "One more bouquet moment",
+    },
+    {
+      src: "/photos/2.jpeg",
+      alt: "Two people looking toward a phone camera in a pair of printed mirror photos",
+      caption: "A little memory captured in the mirror",
+    },
   ] as Photo[],
 
   // --- Relationship timeline ---
